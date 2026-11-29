@@ -313,7 +313,7 @@ ansible-playbook -i inventory.ini ansible/playbooks/kube_setup.yml
 
 **`argocd_bootstrap.yml`** - Install ArgoCD
 ```bash
-export KUBECONFIG=./kubeconfig-<ip>.yaml
+export KUBECONFIG=~/.kube/hetzner-k3s.yaml
 ansible-playbook ansible/playbooks/argocd_bootstrap.yml
 ```
 
@@ -369,7 +369,7 @@ From zero to production:
 
 4. **Bootstrap ArgoCD:**
    ```bash
-   export KUBECONFIG=./kubeconfig-<ip>.yaml
+   export KUBECONFIG=~/.kube/hetzner-k3s.yaml
    ansible-playbook ansible/playbooks/argocd_bootstrap.yml
    ```
 
@@ -440,7 +440,7 @@ ansible all -i inventory.ini -m ping
 
 **Get k3s cluster info:**
 ```bash
-export KUBECONFIG=./kubeconfig-<ip>.yaml
+export KUBECONFIG=~/.kube/hetzner-k3s.yaml
 kubectl cluster-info
 kubectl get nodes
 ```
