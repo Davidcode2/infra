@@ -359,6 +359,15 @@ resource "digitalocean_record" "jakob_lingel_dev_oauth" {
   ttl    = 1800
 }
 
+# albrecht Produktfinder demo CNAME record
+resource "digitalocean_record" "jakob_lingel_dev_healthcare_demo" {
+  domain = digitalocean_domain.jakob-lingel-dev.name
+  type   = "CNAME"
+  name   = "healthcare.demo"
+  value  = "${digitalocean_domain.jakob-lingel-dev.name}."
+  ttl    = 1800
+}
+
 # NS records
 resource "digitalocean_record" "jakob_lingel_dev_ns1" {
   domain = digitalocean_domain.jakob-lingel-dev.name
